@@ -58,3 +58,27 @@ while True:
 
     else:
         print("Invalid choice.")
+def edit_task(tasks):
+    if not tasks:
+        print("No tasks available to edit.")
+        return
+
+    for i, task in enumerate(tasks, start=1):
+        status = "Completed" if task.get("completed") else "To Do"
+        print(f"{i}. {task['title']} [{status}]")
+
+    try:
+        choice = int(input("Enter the task number to edit: "))
+        if choice < 1 or choice > len(tasks):
+            print("Invalid task number. Please try again.")
+            return
+
+        new_title = input("Enter the new task title: ").strip()
+        if not new_title:
+            print("Task title cannot be empty.")
+            return
+
+        tasks[choice - 1]["title"] = new_title
+        print("Task updated successfully!")
+    except ValueError:
+        print("Invalid input. Please enter a valid number.")
